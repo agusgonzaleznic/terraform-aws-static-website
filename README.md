@@ -66,7 +66,7 @@ gives for a generic Git repository, and
 
 Get the commit you want to pin:
 
-```
+```sh
 git ls-remote https://github.com/agusgonzaleznic/terraform-aws-static-website.git refs/heads/main
 ```
 
@@ -335,9 +335,9 @@ outputs here are the ones in `variables.tf` and `outputs.tf`.
 
 ## ✅ What CI checks
 
-One workflow, `.github/workflows/pipeline.yml`, named Terraform / OpenTofu. It runs on pushes to
-`main`, on pull requests to `main` and when a release is published. Its actions are pinned to commit
-SHAs.
+Two workflows. The first, `.github/workflows/pipeline.yml`, named Terraform / OpenTofu, runs on
+pushes to `main`, on pull requests to `main` and when a release is published. Its actions are pinned
+to commit SHAs.
 
 | Job | What it runs |
 |---|---|
@@ -345,6 +345,9 @@ SHAs.
 | `terraform` and `tofu`, once for each of the five examples (10 jobs) | `init -upgrade`, `validate` and `plan -input=false` in the example directory, against LocalStack 4.5.0 (`sts`, `s3`, `iam` and `route53`) |
 
 The run on `main` on 16 September 2026 (commit `866ca0e`) passed all 11 jobs.
+
+The second, `.github/workflows/markdown-lint.yml`, lints every Markdown file with the shared rules in
+[github-reusable-workflows](https://github.com/agusgonzaleznic/github-reusable-workflows) on pull requests and pushes to `main`.
 
 It never applies anything, so nothing is created in an AWS account, and no job runs `tflint`, Trivy
 or Checkov. Those three run in the local hooks below. GitHub's default CodeQL setup is on as well,
@@ -358,7 +361,7 @@ Actions each week, and a `renovate.json` is in `.github`.
 
 Run this right after cloning:
 
-```
+```sh
 pre-commit install
 ```
 
@@ -367,7 +370,7 @@ You need Terraform (or OpenTofu), [pre-commit](https://pre-commit.com/),
 [Trivy](https://trivy.dev/) and [Checkov](https://www.checkov.io/). To run every check on a branch
 other than `main` (the `no-commit-to-branch` hook fails on `main` by design):
 
-```
+```sh
 pre-commit run --all-files
 ```
 
